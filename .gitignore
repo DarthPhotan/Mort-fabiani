@@ -1,0 +1,7 @@
+# Fichiers qui ne doivent jamais être envoyés sur GitHub
+*.pdf
+*.PDF
+.DS_Store
+sauvegarde*.json
+piece-troupe-*
+.claude/

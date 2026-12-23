@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- L'application ne peut contacter aucun autre site. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#5a1220">
+  <title>Aide à la mémorisation</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<section id="library">
+  <header class="curtain-head">
+    <div class="masks" aria-hidden="true">🎭</div>
+    <h1>Aide à la mémorisation</h1>
+  </header>
+  <main>
+    <p id="notLoaded"><strong>L’application n’a pas démarré.</strong> Si vous avez ouvert le fichier index.html directement, l’import ne peut pas fonctionner : fermez cette page et double-cliquez sur « Lancer.command » dans le dossier du projet.</p>
+    <div id="plays"></div>
+    <label class="btn primary">Importer un PDF
+      <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden>
+    </label>
+    <label class="btn">Restaurer une sauvegarde
+      <input type="file" id="backupInput" accept="application/json,.json" hidden>
+    </label>
+    <p id="status" role="status"></p>
+    <p class="muted">Vos textes restent sur cet appareil. Aucun compte, aucune collecte de données.</p>
+  </main>
+</section>
+
+<section id="reader" hidden>
+  <header class="bar">
+    <div class="row">
+      <button id="back" aria-label="Retour à la liste">‹</button>
+      <h2 id="playTitle"></h2>
+      <button id="openSearch" aria-label="Rechercher">🔍</button>
+      <button id="openSetup" aria-label="Réglages">⚙️</button>
+    </div>
+    <div class="row tabs" role="tablist">
+      <button id="tab-text" role="tab">Texte</button>
+      <button id="tab-goals" role="tab">Objectifs</button>
+    </div>
+    <div id="textControls">
+      <div class="row">
+        <label class="grow">Rôle <select id="role"></select></label>
+        <label class="check"><input type="checkbox" id="mask" aria-label="Masquer mes répliques"> Me masquer</label>
+      </div>
+      <div class="row" id="navRow">
+        <select id="sceneSelect" class="grow" aria-label="Aller à une scène"></select>
+        <select id="filter" class="grow" aria-label="Passages affichés"></select>
+      </div>
+      <div class="row" id="searchBar" hidden>
+        <input type="search" id="searchInput" class="grow" placeholder="Mot ou réplique" aria-label="Rechercher">
+        <span id="searchCount" role="status"></span>
+        <button id="searchPrev" aria-label="Résultat précédent">↑</button>
+        <button id="searchNext" aria-label="Résultat suivant">↓</button>
+        <button id="searchClose" aria-label="Fermer la recherche">✕</button>
+      </div>
+    </div>
+    <div class="track" aria-hidden="true"><i id="progress"></i></div>
+  </header>
+  <main id="script"></main>
+  <main id="goals" hidden></main>
+  <footer>
+    <button id="play" class="primary">▶ Lecture vocale</button>
+    <button id="skip" hidden>⏭ Passer</button>
+    <button id="stop" hidden>■ Arrêter</button>
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span id="voiceInfo" role="status"></span>
+  </footer>
+</section>
+
+<dialog id="setup">
+  <h3>Réglages de la pièce</h3>
+  <label>Titre <input type="text" id="titleInput"></label>
+  <label>Taille du texte <input type="range" id="size" min="0.85" max="1.6" step="0.05"></label>
+  <label class="check"><input type="checkbox" id="hints"> Proposer des indices sur les répliques masquées</label>
+  <label>Vitesse de la voix <input type="range" id="rate" min="0.6" max="1.6" step="0.1"></label>
+  <h4>Personnages</h4>
+  <p class="muted">Corrigez un nom, regroupez les rôles d'un même comédien, choisissez et écoutez chaque voix. Toutes les voix proposées sont des voix artificielles.</p>
+  <div id="charList"></div>
+  <div class="actions">
+    <button id="export">Sauvegarder dans un fichier</button>
+    <button id="delete" class="danger">Supprimer la pièce</button>
+    <button id="closeSetup" class="primary">Fermer</button>
+  </div>
+</dialog>
+
+<dialog id="editor">
+  <h3>Modifier ce passage</h3>
+  <label>Type
+    <select id="edType">
+      <option value="line">Réplique</option>
+      <option value="dir">Didascalie</option>
+      <option value="scene">Titre de scène</option>
+      <option value="act">Titre d'acte</option>
+    </select>
+  </label>
+  <label id="edWhoLabel">Personnage <input type="text" id="edWho" list="whoList"></label>
+  <datalist id="whoList"></datalist>
+  <label id="edAsideLabel">Indication de jeu <input type="text" id="edAside"></label>
+  <label>Texte <textarea id="edText" rows="7"></textarea></label>
+  <label>Ma note <textarea id="edNote" rows="2"></textarea></label>
+  <div class="actions">
+    <button id="edDelete" class="danger">Supprimer</button>
+    <button id="edAdd">Ajouter après</button>
+    <button id="edCancel">Annuler</button>
+    <button id="edSave" class="primary">Enregistrer</button>
+  </div>
+</dialog>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
