@@ -246,7 +246,7 @@ function render() {
   const names = speakers();
   const actors = [...new Set(names.map(actorOf))].filter((n) => n !== 'VOIX').sort();
   if (play.myRole && !actors.includes(play.myRole)) play.myRole = '';
-  $('role').replaceChildren(new Option('Choisir…', ''), ...actors.map((a) => {
+  $('role').replaceChildren(new Option('Rôle', ''), ...actors.map((a) => {
     const also = names.filter((n) => n !== a && actorOf(n) === a);
     return new Option(niceName(a) + (also.length ? ` + ${also.map(niceName).join(', ')}` : ''), a);
   }));
@@ -259,7 +259,7 @@ function render() {
   $('script').replaceChildren(...items.map((i) => renderItem(i, cues.has(i.id))));
 
   let act = '';
-  const options = [new Option('Aller à…', '')];
+  const options = [new Option('Scène', '')];
   for (const item of items) {
     if (item.type === 'act') act = item.text.split('—')[0].trim();
     if (item.type === 'scene') options.push(new Option(act ? `${niceName(act)} · ${item.text}` : item.text, item.id));
@@ -346,7 +346,7 @@ function showTab(name) {
   for (const t of ['text', 'goals']) $(`tab-${t}`).setAttribute('aria-selected', t === name);
   $('textControls').hidden = $('script').hidden = name !== 'text';
   document.querySelector('footer').hidden = name !== 'text';
-  $('openSearch').hidden = name !== 'text';
+  $('openSearch').style.visibility = name === 'text' ? '' : 'hidden'; // le titre reste centré
   $('goals').hidden = name !== 'goals';
   if (name === 'goals') { stopReading(); renderGoals(); window.scrollTo(0, 0); }
 }

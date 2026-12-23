@@ -3,7 +3,7 @@
 ## Utilisation
 
 1. **Importer un PDF**, puis ouvrir la pièce.
-2. Choisir son **Rôle** et cocher **Me masquer**.
+2. Choisir son **Rôle** et activer **Masquer** (bouton avec un œil).
 3. Sur une réplique masquée : toucher le rideau pour tout voir, ou **💡 Indice** (premier mot, puis premières lettres). Les indices se désactivent dans les réglages.
 4. Une fois la réplique révélée : **✓ Su** ou **↻ À revoir**. Sans masquage, ces boutons sont dans le menu ⋯. Le filtre « À revoir » n’affiche que les difficiles, avec leur signal.
 5. **⋯** : surligner en quatre couleurs, lire à partir d'ici, modifier ou annoter.
