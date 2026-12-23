@@ -51,7 +51,7 @@ async function showLibrary() {
     const mine = lines.filter((i) => (p.roles[i.who] || i.who) === p.myRole).length;
     b.append(el('span', 'card-title', p.title),
       el('span', 'muted', `${p.items.filter((i) => i.type === 'scene').length} scènes · ${lines.length} répliques`),
-      el('span', 'badge', p.myRole ? `🎭 ${niceName(p.myRole)} · ${mine} répliques` : 'Choisissez votre rôle'));
+      el('span', 'badge', p.myRole ? `${niceName(p.myRole)} · ${mine} répliques` : 'Choisissez votre rôle'));
     b.onclick = () => openPlay(p.id);
     return b;
   }));
